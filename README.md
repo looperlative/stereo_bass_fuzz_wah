@@ -65,8 +65,8 @@ make images          # regenerate the modgui screenshot and thumbnail
 ./build-mod.sh --deploy root@HOST   # ...and install into /data/mod/lv2
 ```
 
-`build-mod.sh` uses the LoopPad_Jack2 rootfs toolchain (`LOOPPAD_ROOT`, default
-`~/Sources/LoopPad_Jack2`). After deploying, restart mod-host before mod-ui:
+`build-mod.sh` uses the LoopPad_Unified rootfs toolchain (`LOOPPAD_ROOT`, default
+`~/Sources/LoopPad_Unified`). After deploying, restart mod-host before mod-ui:
 
 ```sh
 ssh root@HOST '/etc/init.d/S65modhost restart && /etc/init.d/S66modui restart'
