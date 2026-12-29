@@ -1,0 +1,171 @@
+# Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+
+# The enabled port makes the plugin do its own bypass, which is a crossfade. mod-host's
+# own would be a click.
+
+<http://looperlative.com/plugins/stereo_bass_fuzz_wah>
+    a lv2:Plugin, lv2:DistortionPlugin ;
+    lv2:project [
+        a doap:Project ;
+        doap:name "Looperlative Stereo Bass Fuzz Wah LV2 Plugin" ;
+        doap:maintainer [
+            a foaf:Organization ;
+            foaf:name "Looperlative Audio Products" ;
+            foaf:homepage <http://looperlative.com/> ;
+        ] ;
+    ] ;
+
+    doap:name "Looperlative Stereo Bass Fuzz Wah" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 0 ;
+    rdfs:comment "A fuzz and a wah for bass in one pedal, and it keeps the bottom end. The fuzz feeds the wah, so the sweep is thick and vocal. Sweep it with an expression pedal, let your playing sweep it, or both: Position is the pedal and Auto is how far each note sweeps it. True stereo: each side has its own fuzz, and both sweep together. For a mono bass, connect both inputs." ;
+
+    # No allocation, locking or I/O in run().
+    lv2:optionalFeature lv2:hardRTCapable ;
+
+    mod:brand "Looperlative" ;
+    mod:label "Stereo Bass Fuzz Wah" ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "enabled" ;
+        lv2:name "Enabled" ;
+        lv2:designation lv2:enabled ;
+        lv2:default 1.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+        lv2:portProperty lv2:toggled ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "fuzz" ;
+        lv2:name "Fuzz" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How much fuzz goes into the wah. 0 only warms the bass, 50 is a solid fuzz, 100 is a wall of sustain." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "gate" ;
+        lv2:name "Gate" ;
+        lv2:default -60.0 ;
+        lv2:minimum -80.0 ;
+        lv2:maximum -20.0 ;
+        units:unit units:db ;
+        rdfs:comment "Silences the fuzz when the bass is quieter than this. Raise it until the hiss stops between notes; too high cuts notes short. -80 is off." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 3 ;
+        lv2:symbol "position" ;
+        lv2:name "Position" ;
+        lv2:default 20.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "Where the wah pedal is: 0 is heel down, 150 Hz, and 100 is toe down, 1.6 kHz. Assign it to an expression pedal, or to a CV plugin. With Auto up this is where the sweep starts." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "auto" ;
+        lv2:name "Auto" ;
+        lv2:default 60.0 ;
+        lv2:minimum -100.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How far each note sweeps the wah, from Position towards the end: 100 goes all the way. Negative values sweep down. 0 leaves it all to Position." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:symbol "sense" ;
+        lv2:name "Sense" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How far soft notes open it compared to hard ones. At 100 nearly every note goes all the way; lower values follow your touch more. It adapts to the level of the bass by itself." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:symbol "decay" ;
+        lv2:name "Decay" ;
+        lv2:default 400.0 ;
+        lv2:minimum 50.0 ;
+        lv2:maximum 2000.0 ;
+        units:unit units:ms ;
+        lv2:portProperty pprops:logarithmic ;
+        rdfs:comment "How long each sweep takes to close again, also while the note rings on." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:symbol "peak" ;
+        lv2:name "Peak" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How sharp and vocal the wah is." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:symbol "lows" ;
+        lv2:name "Lows" ;
+        lv2:default 80.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "How much of the bottom end stays. At 100 the lowest notes keep their full level wherever the wah is; 0 is a guitar wah." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:symbol "mix" ;
+        lv2:name "Mix" ;
+        lv2:default 100.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "From the clean bass at 0 to only the fuzz and wah at 100." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:symbol "level" ;
+        lv2:name "Level" ;
+        lv2:default 0.0 ;
+        lv2:minimum -20.0 ;
+        lv2:maximum 12.0 ;
+        units:unit units:db ;
+        rdfs:comment "Output level while the pedal is on." ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 11 ;
+        lv2:symbol "in_l" ;
+        lv2:name "Input Left" ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 12 ;
+        lv2:symbol "in_r" ;
+        lv2:name "Input Right" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 13 ;
+        lv2:symbol "out_l" ;
+        lv2:name "Output Left" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 14 ;
+        lv2:symbol "out_r" ;
+        lv2:name "Output Right" ;
+    ] .

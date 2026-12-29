@@ -1,0 +1,62 @@
+# Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+
+# lv2:index in a modgui:port block is a position in THIS list, 0-based, not the
+# lv2:index in stereo_bass_fuzz_wah.ttl. The enabled
+# port is not listed: it is the bypass switch, and mod-ui hides it anyway.
+
+<http://looperlative.com/plugins/stereo_bass_fuzz_wah>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-stereo-bass-fuzz-wah.html> ;
+        modgui:stylesheet <modgui/stylesheet-stereo-bass-fuzz-wah.css> ;
+        modgui:screenshot <modgui/screenshot-stereo-bass-fuzz-wah.png> ;
+        modgui:thumbnail <modgui/thumbnail-stereo-bass-fuzz-wah.png> ;
+        modgui:brand "Looperlative" ;
+        modgui:label "Stereo Bass Fuzz Wah" ;
+
+        modgui:port [
+            lv2:index 0 ;
+            lv2:symbol "fuzz" ;
+            lv2:name "Fuzz" ;
+        ] , [
+            lv2:index 1 ;
+            lv2:symbol "gate" ;
+            lv2:name "Gate" ;
+        ] , [
+            lv2:index 2 ;
+            lv2:symbol "position" ;
+            lv2:name "Position" ;
+        ] , [
+            lv2:index 3 ;
+            lv2:symbol "auto" ;
+            lv2:name "Auto" ;
+        ] , [
+            lv2:index 4 ;
+            lv2:symbol "sense" ;
+            lv2:name "Sense" ;
+        ] , [
+            lv2:index 5 ;
+            lv2:symbol "decay" ;
+            lv2:name "Decay" ;
+        ] , [
+            lv2:index 6 ;
+            lv2:symbol "peak" ;
+            lv2:name "Peak" ;
+        ] , [
+            lv2:index 7 ;
+            lv2:symbol "lows" ;
+            lv2:name "Lows" ;
+        ] , [
+            lv2:index 8 ;
+            lv2:symbol "mix" ;
+            lv2:name "Mix" ;
+        ] , [
+            lv2:index 9 ;
+            lv2:symbol "level" ;
+            lv2:name "Level" ;
+        ] ;
+    ] .
